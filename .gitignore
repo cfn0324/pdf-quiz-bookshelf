@@ -1,0 +1,14 @@
+__pycache__/
+build/
+dist/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+*.pdf
+*.txt
+question-bank.js
+question-bank.json
+Thumbs.db
+Desktop.ini

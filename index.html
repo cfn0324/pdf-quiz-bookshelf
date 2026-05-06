@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用刷题题库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="shelfPage" class="shelf-page">
+    <header class="shelf-header">
+      <div>
+        <p class="eyebrow">本地题库</p>
+        <h1>题库书架</h1>
+        <p id="shelfMeta">导入 PDF 后会出现在这里，下次打开也会保留。</p>
+      </div>
+      <label class="import-button">
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf">
+        <span>导入 PDF</span>
+      </label>
+    </header>
+
+    <section class="import-panel">
+      <label class="field">
+        <span>题库名称</span>
+        <input id="importName" type="text" placeholder="默认使用 PDF 文件名">
+      </label>
+      <p id="importStatus" class="status-text">支持带“【答案】/【解析】”的单选、多选、判断、不定项 PDF。扫描版图片 PDF 需要先 OCR。</p>
+    </section>
+
+    <main>
+      <div id="emptyShelf" class="empty-shelf">
+        <h2>还没有题库</h2>
+        <p>点击右上角“导入 PDF”，导入成功后会生成一本题库书。</p>
+      </div>
+      <div id="shelfGrid" class="shelf-grid"></div>
+    </main>
+  </section>
+
+  <section id="practicePage" class="practice-page hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <button id="backShelfBtn" class="icon-button" type="button" title="返回书架">←</button>
+        <div>
+          <h1 id="activeBankTitle">刷题</h1>
+          <p id="bankMeta">请选择题库</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>练习范围</h2>
+        <label class="field">
+          <span>题型</span>
+          <select id="typeFilter">
+            <option value="all">全部题型</option>
+            <option value="single">单选题</option>
+            <option value="multi">多选题</option>
+            <option value="judge">判断题</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>模式</span>
+          <select id="modeFilter">
+            <option value="all">全部题目</option>
+            <option value="wrong">只刷错题</option>
+            <option value="favorite">只刷收藏</option>
+            <option value="unseen">未做题</option>
+          </select>
+        </label>
+        <div class="segmented" role="group" aria-label="出题顺序">
+          <button class="active" type="button" data-order="sequence">顺序</button>
+          <button type="button" data-order="random">随机</button>
+        </div>
+        <div class="actions">
+          <button id="startBtn" class="primary" type="button">开始刷题</button>
+          <button id="resetBtn" type="button">重置本题库记录</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-live="polite">
+        <div>
+          <span id="doneCount">0</span>
+          <p>已做</p>
+        </div>
+        <div>
+          <span id="accuracyRate">0%</span>
+          <p>正确率</p>
+        </div>
+        <div>
+          <span id="wrongCount">0</span>
+          <p>错题</p>
+        </div>
+        <div>
+          <span id="favoriteCount">0</span>
+          <p>收藏</p>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="questionScope">全部题目</p>
+          <h2 id="questionTitle">请选择练习范围</h2>
+        </div>
+        <div class="toolbar">
+          <button id="toggleAnswerBtn" type="button" disabled>显示答案</button>
+          <button id="favoriteBtn" type="button" disabled>收藏</button>
+        </div>
+      </header>
+
+      <section class="progress-wrap">
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
+        <span id="progressText">0 / 0</span>
+      </section>
+
+      <article class="question-card">
+        <div id="emptyState" class="empty-state">
+          <h3>开始刷题</h3>
+          <p>选择题型和模式后开始练习，答题记录会自动保存在本机。</p>
+        </div>
+
+        <div id="questionView" class="question-view hidden">
+          <div id="caseBox" class="case-box hidden"></div>
+          <div id="stem" class="stem"></div>
+          <div id="options" class="options"></div>
+          <div id="answerBox" class="answer-box hidden"></div>
+        </div>
+      </article>
+
+      <footer class="nav">
+        <button id="prevBtn" type="button" disabled>上一题</button>
+        <div class="submit-row">
+          <button id="clearBtn" type="button" disabled>清空选择</button>
+          <button id="submitBtn" class="primary" type="button" disabled>提交答案</button>
+        </div>
+        <button id="nextBtn" type="button" disabled>下一题</button>
+      </footer>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
